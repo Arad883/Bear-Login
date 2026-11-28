@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sign In</title>
+<style>
+  :root{
+    --brown: #8d5b3a;
+    --accent: #c98b5e;
+    --ink: #4a3020;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 150px 18px 60px;
+    font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    background:
+      radial-gradient(900px 600px at 12% 8%, #ffe8d2 0%, transparent 60%),
+      radial-gradient(800px 600px at 88% 92%, #ded6ff 0%, transparent 60%),
+      linear-gradient(160deg, #fdf1e4 0%, #f7d9c0 45%, #e2d8f6 100%);
+  }
+
+  /* ---------- Card ---------- */
+  .card{
+    position: relative;
+    width: min(380px, 100%);
+    background: #fff;
+    border-radius: 30px;
+    padding: 118px 34px 34px;
+    box-shadow:
+      0 30px 60px -22px rgba(90, 50, 20, .40),
+      0 8px 20px -12px rgba(90, 50, 20, .25),
+      inset 0 0 0 1px rgba(255,255,255,.7);
+  }
+
+  /* ---------- Bear ---------- */
+  .bear-wrap{
+    position: absolute;
+    top: -108px;
+    left: 50%;
+    width: 212px;
+    transform: translateX(-50%);
+    animation: bob 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .bear{
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+
+  @keyframes bob{
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  .paw{
+    transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,.18));
+  }
+  .bear.covering .paw-l{ transform: translate(20px, -71px); }
+  .bear.covering .paw-r{ transform: translate(-20px, -71px); }
+
+  /* ---------- Form ---------- */
+  h1{
+    margin: 0 0 6px;
+    font-size: 22px;
+    text-align: center;
+    color: var(--ink);
+  }
+  .subtitle{
+    margin: 0 0 26px;
+    font-size: 13px;
+    text-align: center;
+    color: #9a8b7f;
+  }
+
+  .field{ display: block; margin-bottom: 16px; }
+
+  .field > span{
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6d5c50;
+  }
+
+  .field input{
+    width: 100%;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: #faf7f4;
+    border: 2px solid #efe7e0;
+    border-radius: 15px;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s, background .25s;
+  }
+
+  .field input::placeholder{ color: #b9aca2; }
+
+  .field input:focus{
+    background: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(201, 139, 94, .16);
+  }
+
+  .row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 0 22px;
+    font-size: 13px;
+    color: #7d6d61;
+  }
+  .row label{ display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .row input[type="checkbox"]{ accent-color: var(--accent); width: 15px; height: 15px; }
+  .row a{ color: var(--accent); text-decoration: none; }
+  .row a:hover{ text-decoration: underline; }
+
+  .btn{
+    width: 100%;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #cf9468, #a96b40);
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 12px 22px -10px rgba(169, 107, 64, .9);
+    transition: transform .18s, box-shadow .18s, filter .18s;
+  }
+  .btn:hover{ filter: brightness(1.06); }
+  .btn:active{ transform: translateY(2px) scale(.99); box-shadow: 0 6px 14px -8px rgba(169,107,64,.9); }
+
+  .footer{
+    margin: 20px 0 0;
+    text-align: center;
+    font-size: 13px;
+    color: #9a8b7f;
+  }
+  .footer a{ color: var(--accent); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 420px){
+    .card{ padding: 110px 22px 26px; }
+    .bear-wrap{ width: 190px; top: -96px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- 🐻 Bear above the card -->
+    <div class="bear-wrap">
+      <svg class="bear" id="bear" viewBox="0 0 200 180" aria-hidden="true">
+        <defs>
+          <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"  stop-color="#b8825a"/>
+            <stop offset="100%" stop-color="#8a5735"/>
+          </linearGradient>
+          <linearGradient id="furLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"  stop-color="#f2d6ba"/>
+            <stop offset="100%" stop-color="#dcb08a"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Ears -->
+        <circle cx="52"  cy="56" r="24" fill="url(#fur)"/>
+        <circle cx="148" cy="56" r="24" fill="url(#fur)"/>
+        <circle cx="52"  cy="56" r="12" fill="#e8b98f"/>
+        <circle cx="148" cy="56" r="12" fill="#e8b98f"/>
+
+        <!-- Head -->
+        <circle cx="100" cy="100" r="62" fill="url(#fur)"/>
+
+        <!-- Snout -->
+        <ellipse cx="100" cy="121" rx="30" ry="22" fill="url(#furLight)"/>
+        <ellipse cx="100" cy="110" rx="11" ry="8.5" fill="#4a3020"/>
+        <path d="M100 118 v7" stroke="#4a3020" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M100 125 q-9 9 -18 2" stroke="#4a3020" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M100 125 q9 9 18 2"  stroke="#4a3020" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+        <!-- Cheeks -->
+        <circle cx="50"  cy="114" r="9" fill="#f0a68c" opacity=".55"/>
+        <circle cx="150" cy="114" r="9" fill="#f0a68c" opacity=".55"/>
+
+        <!-- Eyes -->
+        <circle cx="78"  cy="94" r="8" fill="#3a2416"/>
+        <circle cx="122" cy="94" r="8" fill="#3a2416"/>
+        <circle cx="81"  cy="91" r="2.6" fill="#fff"/>
+        <circle cx="125" cy="91" r="2.6" fill="#fff"/>
+
+        <!-- Paws (these rise up to cover the eyes) -->
+        <g class="paw paw-l"><circle cx="58"  cy="165" r="17" fill="url(#fur)"/></g>
+        <g class="paw paw-r"><circle cx="142" cy="165" r="17" fill="url(#fur)"/></g>
+      </svg>
+    </div>
+
+    <!-- Login form -->
+    <h1>Welcome back 👋</h1>
+    <p class="subtitle">Sign in to your account to continue</p>
+
+    <form onsubmit="event.preventDefault();">
+      <label class="field">
+        <span>Username</span>
+        <input type="text" id="user" placeholder="Enter your username" autocomplete="username">
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="pass" placeholder="••••••••" autocomplete="current-password">
+      </label>
+
+      <div class="row">
+        <label><input type="checkbox"> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn">Sign In</button>
+    </form>
+
+    <p class="footer">Don't have an account? <a href="#">Sign up</a></p>
+  </div>
+
+  <script>
+    const bear = document.getElementById('bear');
+    const pass = document.getElementById('pass');
+
+    // When the password field is focused → the bear covers its eyes
+    pass.addEventListener('focus', () => bear.classList.add('covering'));
+
+    // When focus is lost → the bear lowers its paws
+    pass.addEventListener('blur', () => bear.classList.remove('covering'));
+  </script>
+</body>
+</html>
